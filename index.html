@@ -1,19 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Show data on click</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 50px;
+        background: #f0f0f0;
+      }
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        background: #42b983;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #369f74;
+      }
+      .info {
+        margin-top: 20px;
+        padding: 15px;
+        background: #e8f5e9;
+        border-radius: 5px;
+       
+      }
+     
+    </style>
   </head>
   <body>
-<div id='app'>
+    <div id="app" class="card">
+      <h1>My information</h1>
+      <p>Click the button to show the data:</p>
 
-</div>
+      <button @click="showInfo">Show information</button>
+      <button @click="hideInfo" v-if="isVisible">Hide</button>
 
-
+      <div class="info" v-if="isVisible">
+        <p><strong>Name:</strong> {{ name }}</p>
+        <p><strong>Age:</strong> {{ age }}</p>
+        <p><strong>City:</strong> {{ city }}</p>
+        <p><strong>Hobby:</strong> {{ hobby }}</p>
+      </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
-    <script src="script.js"></script>
+    <script>
+      new Vue({
+        el: "#app",
+        data: {
+          name: "Davlat",
+          age: 25,
+          city: "Tashkent",
+          hobby: "I'm studying Vue.js",
+          isVisible: false,
+        },
+        methods: {
+          showInfo() {
+            this.isVisible = true;
+          },
+          hideInfo() {
+            this.isVisible = false;
+          },
+        },
+      });
+    </script>
   </body>
 </html>
